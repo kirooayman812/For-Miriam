@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Miriam</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: 'Cairo', Arial, sans-serif;
+  color: #fff4ee;
+
+  background:
+    radial-gradient(ellipse at 15% 12%, #66394f 0, transparent 38%),
+    radial-gradient(ellipse at 90% 85%, #563149 0, transparent 40%),
+    #211824;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image: radial-gradient(#ffdce7 1px, transparent 1px);
+  background-size: 31px 31px;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+
+  background: linear-gradient(145deg, #ffffff12, #ffffff06);
+  border: 1px solid #f4c4d333;
+
+  padding: 28px 22px;
+  border-radius: 26px;
+  text-align: center;
+
+  box-shadow: 0 20px 65px #08050c55;
+  backdrop-filter: blur(8px);
+}
+
+.screen {
+  display: none;
+  animation: show .4s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.emoji {
+  font-size: 65px;
+  margin: 10px;
+}
+
+h1, h2 {
+  color: #f3a6bb;
+  font-weight: 800;
+}
+
+p {
+  font-size: 17px;
+  line-height: 2;
+  color: #d8bdc8;
+}
+
+.message {
+  background: #ffffff0d;
+  border: 1px solid #f4c4d333;
+  padding: 20px;
+  border-radius: 18px;
+  text-align: right;
+  line-height: 2.2;
+  font-size: 16px;
+  margin: 20px 0;
+  color: #fff0f3;
+  white-space: pre-line;
+}
+
+button {
+  border: none;
+  padding: 14px 22px;
+  border-radius: 30px;
+  font-family: 'Cairo', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 6px;
+  transition: .2s;
+}
+
+.primary {
+  background: linear-gradient(110deg, #ffdce6, #e99ab4);
+  color: #351d2a;
+}
+
+.secondary {
+  background: #ffffff12;
+  color: #ffe6ed;
+  border: 1px solid #f6c9d755;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #b99eaa;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .container {
+    padding: 24px 16px;
+    border-radius: 22px;
+  }
+
+  .emoji {
+    font-size: 55px;
+  }
+
+  p {
+    font-size: 15px;
+  }
+
+  .message {
+    font-size: 15px;
+    padding: 16px;
+  }
+
+  button {
+    font-size: 14px;
+    padding: 12px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="screen active" id="home">
+    <div class="emoji">🐻</div>
+    <h1>عندنا مشكلة صغيرة</h1>
+    <p>و كنتي زعلانة اوي امبارح</p>
+    <div class="buttons">
+      <button class="primary" onclick="go('letter')">
+        دوسي هنا
+      </button>
+    </div>
+  </div>
+
+  <div class="screen" id="letter">
+    <div class="emoji">✉️</div>
+    <h2>رسالة مهمة</h2>
+
+    <div class="message">
+بصي انا عارف ان اللي قولته زعلك، بس بأمانة انا مكنش قصدي اي حاجة و كنت بهزر معاكي
+اتمني تكوني خلاص و صالحتك
+    </div>
+
+    <div class="buttons">
+      <button class="primary" onclick="go('question')">
+        كمّلي
+      </button>
+    </div>
+  </div>
+
+  <div class="screen" id="question">
+    <div class="emoji">😌</div>
+    <h2>قرارك النهائي</h2>
+    <p>بعد كل اللي قولته دة</p>
+    <p>صالحتك يا ستي و خلاص تمام؟</p>
+
+    <div class="buttons">
+      <button class="primary" onclick="go('yes')">
+        خلاص حصل خير 😌
+      </button>
+
+      <button class="secondary" onclick="go('notyet')">
+        لسه في كلام تاني
+      </button>
+    </div>
+  </div>
+
+  <div class="screen" id="yes">
+    <div class="emoji">🥳</div>
+    <h1>تم الصلح بنجاح!</h1>
+    <p>خلاص كدة كله فل الفل 😌</p>
+
+    <div class="buttons">
+      <button class="primary" onclick="go('surprise')">
+        في حاجة كمان
+      </button>
+    </div>
+  </div>
+
+  <div class="screen" id="notyet">
+    <div class="emoji">😢</div>
+    <h2>طب انتي فاكرة ايه؟</h2>
+    <p>هفضل وراكي لحد ما اصالحك</p>
+
+    <div class="buttons">
+      <button class="primary" onclick="go('question')">
+        ماشي، هفكر
+      </button>
+
+      <button class="secondary" onclick="go('surprise')">
+        خلاص، حصل خير
+      </button>
+    </div>
+  </div>
+
+  <div class="screen" id="surprise">
+    <div class="emoji">🐻</div>
+    <h1>آخر حاجة بس</h1>
+
+    <div class="message">
+بعديا عن اي حاجة بقي المهم اني صالحتك خلاص.
+
+و هفضل ديما موجود زي ما قولتلك و هسمعك في اي وقت.
+
+و انتي براحتك في اي وقت 😌
+    </div>
+
+    <p>خلصت خلاص 😂</p>
+  </div>
+
+  <div class="footer">
+    For Miriam
+  </div>
+
+</div>
+
+<script>
+function go(pageId) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  document.getElementById(pageId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
